@@ -2,7 +2,20 @@
 
 Build an economy mod for **Euro Truck Simulator 2** from your own game files. Choose a truck preset for 1.61 or 1.62, or try the experimental 1.62 coach rewards. The Python builder runs offline and writes one local `.scs` package.
 
-[Download the builder](https://github.com/GKExpo/ETS-2-Mods/archive/refs/heads/main.zip) · [Patch code](build.py) · [Report an issue](https://github.com/GKExpo/ETS-2-Mods/issues/new)
+## Downloads
+
+**Ready-to-install .scs files are unavailable for all three presets.** The original packages contain third-party artwork and SCS game definitions. I have not verified redistribution permission for that material. There are no ready-made files on the [Releases page](https://github.com/GKExpo/ETS-2-Mods/releases).
+
+**[Download the offline builder (ZIP)](https://github.com/GKExpo/ETS-2-Mods/archive/refs/heads/main.zip)** · [Build and install](#build-and-install) · [Source](build.py) · [Report an issue](https://github.com/GKExpo/ETS-2-Mods/issues/new)
+
+The ZIP contains Python source, tests and documentation. Extract it outside the game and follow the instructions below. Only the locally generated .scs file goes in your mod folder. You need your own matching game definitions. No original third-party mod download is needed.
+
+| Preset | Local output under `dist/` | Package status |
+| --- | --- | --- |
+| Trucks 1.61 | `xp-money-1.61-trucks.scs` | Local build only |
+| Trucks 1.62 | `xp-money-1.62-trucks.scs` | Local build only |
+| Trucks and Coaches 1.62 | `xp-money-1.62-trucks-coaches.scs` | Experimental, local build only |
+
 
 ![Trailer delivery showing 999,999 XP for two manual parking options and zero for skipping](images/parking.jpg)
 
@@ -72,7 +85,17 @@ Run `python -m unittest -v` for [tests](test_build.py). The three integration ca
 
 [Report a bug](https://github.com/GKExpo/ETS-2-Mods/issues/new) with the game build, preset, Python version, command, expected result, actual result and any relevant error lines. Redact personal information and omit saves, game files and complete logs.
 
+### Why there are no prebuilt downloads
+
+All three archived adaptations retain the same icon as SımorxModding’s version 1.1. The two truck packages also include the game’s economy and initial profile definitions. The coach package adds bus economy, XP and skill definitions. Republishing those packages would need permission covering the original creator’s material and the included SCS Software files.
+
+Replacing artwork and writing a new manifest still leaves full definitions in the output. A minimal replacement with just a handful of bonuses could discard unrelated economy settings. I have not verified an additive override for every affected value. The local builder changes the relevant fields in a matching copy and keeps the resulting game data on your machine.
+
+The archived 1.62 truck manifest listed 1.61 as well. Its economy file differs from the archived 1.61 build. Use the matching preset for each version. The coach preset uses the adjusted satisfaction reward. These are file checks, not a new playtest.
+
 ## Changelog
+
+- **Download guide** · Documented local output names and the redistribution status of each preset.
 
 - **1.61** · Adapted the truck economy and new-profile settings to 1.61 definitions.
 - **1.62** · Updated truck settings for the revised game files. Added an experimental coach variant and adjusted its satisfaction XP.
