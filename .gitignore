@@ -1,0 +1,9 @@
+*
+!.gitignore
+!README.md
+!build.py
+!test_build.py
+!images/
+!images/parking.jpg
+!images/freight.jpg
+!images/coaches.jpg
